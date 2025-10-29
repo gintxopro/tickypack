@@ -8,14 +8,32 @@
 import SwiftUI
 
 struct ContentView: View {
+    @ObservedObject private var cartManager = CartManager.shared
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            TripsView()
+                .tabItem {
+                    Label("Checklists", systemImage: "checklist")
+                }
+            
+            ExploreView()
+                .tabItem {
+                    Label("Explore", systemImage: "globe.americas.fill")
+                }
+            
+            CartView()
+                .tabItem {
+                    Label("Carrito", systemImage: "cart")
+                }
+                .badge(cartManager.totalItems)
+            
+            ProfileView()
+                .tabItem {
+                    Label("Profile", systemImage: "person.crop.circle.fill")
+                }
         }
-        .padding()
+        .tint(Color.accentColor)
     }
 }
 
